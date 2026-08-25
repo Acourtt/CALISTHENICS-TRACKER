@@ -1,40 +1,100 @@
-import './style.css'
-import javascriptLogo from './assets/javascript.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import { setupCounter } from './counter.js'
+import "./style.css";
 
-document.querySelector('#app').innerHTML = `
-  <section>
-    <h1>CALISTHENICS TRACKER</h1>
+const state = {
+  peso: 0,
+  ejercicios: [],
+};
 
-    <form id="myFrom">
-    <label for="bodyWeight">Peso corporal:</label>
-    <input type="number" id="bodyWeight" name="bodyWeight" required>
-    <br>
-    <label for="exercise">Ejercicio:</label>
-    <select id="exercise" name="exercise" required>
-      <option value="">Selecciona un ejercicio</option>
-      <option value="pull_ups">Pull-ups</option>
-      <option value="push_ups">Push-ups</option>
-      <option value="dips">Dips</option>
-      <option value="squats">Squats</option>
-    </select>
-    <br>
-    <label for="sets">Series:</label>
-    <input type="number" id="sets" name="sets" required>
-    <br>
-    <label for="repetitions">Repeticiones:</label>
-    <input type="number" id="repetitions" name="repetitions" required>
-    <br>
-    <button type="submit">Calcular</button>
-    </form>
+const factores = {
+  "pull-up": 0.85,
+  "push-up": 0.65,
+  dips: 0.9,
+  squats: 0.6,
+};
 
-    <section>
-    
-    </section>
-  </section>
-`
+const form = document.querySelector("#myForm");
+const exerciseContainer = document.querySelector("#exerciseContainer");
+const bodyWeightInput = document.querySelector("#bodyWeight");
+const exerciseInput = document.querySelector("#exerciseInput");
+const setsInput = document.querySelector("#sets");
+const repetitionsInput = document.querySelector("#repetitions");
+const totalVolume = document.querySelector("#totalVolume");
+
+const crearTarjeta = (ejercicio) => {
+  const card = document.createElement("div");
+  card.classList.add("card");
+
+  card.textContent = `Ejercicio: ${ejercicio.ejercicio},
+  Sets: ${ejercicio.sets},
+  Repeticiones: ${ejercicio.repetitions},
+  Factor: ${ejercicio.factor},
+  Volumen: ${ejercicio.volumen}`;
+
+  return card;
+};
+
+const renderEjercicios = () => {
+  exerciseContainer.innerHTML = "";
+
+  const tarjetas = state.ejercicios.map((ejercicio) => {
+    const tarjeta = crearTarjeta(ejercicio);
+
+    return tarjeta;
+  });
+
+  tarjetas.forEach((tarjeta) => {
+    exerciseContainer.appendChild(tarjeta);
+  });
+};
+
+const crearEjercicio = (exercise, sets, repetitions, factor, volumen) => {
+  return {
+    ejercicio: exercise,
+    sets: sets,
+    repetitions: repetitions,
+    factor: factor,
+    volumen: volumen,
+  };
+};
+
+const calcularVolumenTotal = (ejercicios) => {
+  return ejercicios.reduce(
+    (total, ejercicio) => total + ejercicio.volumen,
+    0,
+  );
+};
 
 
-//setupCounter(document.querySelector('#counter'))
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const bodyWeight = Number(bodyWeightInput.value);
+  const exercise = exerciseInput.value;
+  const sets = Number(setsInput.value);
+  const repetitions = Number(repetitionsInput.value);
+
+  if (!exercise || !sets || !repetitions || !bodyWeight) {
+    console.error("Error: Todos los campos son obligatorios.");
+    return;
+  }
+
+  const factor = factores[exercise];
+
+  const volumen = sets * repetitions * (bodyWeight * factor);
+
+  state.peso = bodyWeight;
+
+  state.ejercicios.push(
+    crearEjercicio(exercise, sets, repetitions, factor, volumen),
+  );
+
+  const volumenTotal = calcularVolumenTotal(state.ejercicios);
+
+  totalVolume.textContent = volumenTotal;
+
+  renderEjercicios();
+});
+
+
+

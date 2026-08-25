@@ -1,13 +1,55 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-project</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calisthenics Tracker</title>
+</head>
+
+<body>
+
+  <h1>CALISTHENICS TRACKER</h1>
+
+  <form id="myForm">
+
+    <label for="bodyWeight">Peso corporal:</label>
+    <input type="number" id="bodyWeight" name="bodyWeight" required>
+
+    <br><br>
+
+    <label for="exerciseInput">Ejercicio:</label>
+
+    <select id="exerciseInput" name="exercise" required>
+      <option value="">Selecciona un ejercicio</option>
+      <option value="pull-up">Pull-up</option>
+      <option value="push-up">Push-up</option>
+      <option value="dips">Dips</option>
+      <option value="squats">Squats</option>
+    </select>
+
+    <br><br>
+    
+    <label for="sets">Series:</label>
+    <input type="number" id="sets" name="sets" required>
+    
+    <br><br>
+    
+    <label for="repetitions">Repeticiones:</label>
+    <input type="number" id="repetitions" name="repetitions" required>
+    
+    <br><br>
+    
+    <button type="submit">
+      Calcular
+    </button>
+    
+  </form>
+  
+  <section id="exerciseContainer"></section>
+
+  <div id="totalVolume"></div>
+  
+  <script type="module" src="/src/main.js"></script>
+
+</body>
 </html>
