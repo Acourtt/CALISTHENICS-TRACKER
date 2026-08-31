@@ -12,13 +12,24 @@ const factores = {
   squats: 0.6,
 };
 
+const type = {
+  "pull-up": "Pull",
+  "push-up": "Push",
+  dips: "Push",
+  squats: "Legs",
+};
+
 const form = document.querySelector("#myForm");
 const exerciseContainer = document.querySelector("#exerciseContainer");
 const bodyWeightInput = document.querySelector("#bodyWeight");
 const exerciseInput = document.querySelector("#exerciseInput");
 const setsInput = document.querySelector("#sets");
 const repetitionsInput = document.querySelector("#repetitions");
+const pushCount = document.querySelector("#pushCount");
+const pullCount = document.querySelector("#pullCount");
+const legsCount = document.querySelector("#legsCount");
 const totalVolume = document.querySelector("#totalVolume");
+
 
 const crearTarjeta = (ejercicio) => {
   const card = document.createElement("div");
@@ -54,6 +65,7 @@ const crearEjercicio = (exercise, sets, repetitions, factor, volumen) => {
     repetitions: repetitions,
     factor: factor,
     volumen: volumen,
+    tipo: type[exercise],
   };
 };
 
@@ -64,7 +76,28 @@ const calcularVolumenTotal = (ejercicios) => {
   );
 };
 
+const calcularDistribucion = (ejercicios) => {
+  return ejercicios.reduce(
+    (acumulador, ejercicioActual) => {
+      const tipo = ejercicioActual.tipo;
 
+      if (tipo) {
+        acumulador[tipo] += 1;
+      }
+
+      return acumulador;
+    },
+    { Push: 0, Pull: 0, Legs: 0 },
+  );
+};
+
+const validarCampos = (exercise, sets, repetitions, bodyWeight) => {
+  if (!exercise || !sets || !repetitions || !bodyWeight) {
+    return false;
+  }
+
+  return true;
+};
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -74,12 +107,13 @@ form.addEventListener("submit", (event) => {
   const sets = Number(setsInput.value);
   const repetitions = Number(repetitionsInput.value);
 
-  if (!exercise || !sets || !repetitions || !bodyWeight) {
-    console.error("Error: Todos los campos son obligatorios.");
+  if (!validarCampos(exercise, sets, repetitions, bodyWeight)) {
+    alert("Por favor, complete todos los campos.");
     return;
   }
 
   const factor = factores[exercise];
+  
 
   const volumen = sets * repetitions * (bodyWeight * factor);
 
@@ -89,7 +123,15 @@ form.addEventListener("submit", (event) => {
     crearEjercicio(exercise, sets, repetitions, factor, volumen),
   );
 
+  const distribucion = calcularDistribucion(state.ejercicios);
+  const { Push, Pull, Legs } = distribucion;
+
+  pushCount.textContent = `Push: ${Push}`;
+  pullCount.textContent = `Pull: ${Pull}`;
+  legsCount.textContent = `Legs: ${Legs}`;
+
   const volumenTotal = calcularVolumenTotal(state.ejercicios);
+
 
   totalVolume.textContent = volumenTotal;
 
