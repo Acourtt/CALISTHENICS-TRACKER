@@ -33,7 +33,7 @@ const totalVolume = document.querySelector("#totalVolume");
 
 const crearTarjeta = (ejercicio) => {
   const card = document.createElement("div");
-  card.classList.add("card");
+  card.classList.add("tarjeta-ejercicio");
 
   card.textContent = `Ejercicio: ${ejercicio.ejercicio},
   Sets: ${ejercicio.sets},
@@ -41,6 +41,22 @@ const crearTarjeta = (ejercicio) => {
   Factor: ${ejercicio.factor},
   Volumen: ${ejercicio.volumen}`;
 
+    const categoria = ejercicio.tipo;
+
+  switch (categoria) {
+    case "Push":
+      card.classList.add("borde-push");
+      break;
+
+    case "Pull":
+      card.classList.add("borde-pull");
+      break;
+
+    case "Legs":
+      card.classList.add("borde-legs");
+      break;
+  }
+  
   return card;
 };
 
